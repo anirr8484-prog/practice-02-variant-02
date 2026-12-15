@@ -1,0 +1,13 @@
+.idea/
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.coverage*
+htmlcov/
+*.sqlite*
+*.log
+.DS_Store
+samples/
+*.avi
+*.webm
