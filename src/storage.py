@@ -1,3 +1,4 @@
+from threading import Lock
 from time import time
 
 REPORT_WINDOW = 8 * 60
@@ -18,7 +19,14 @@ def report(entities, instructions):
 
 class MemoryStore:
     def __init__(self):
+        self.lock = Lock()
         self.tables = {name: {} for name in ("entity", "instruction", "reply")}
+
+    def insert(self, table, row):
+        with self.lock:
+            records = self.tables[table]
+            existing = records.setdefault(row["id"], row)
+            return dict(existing), existing is row
 
     def put(self, table, row):
         self.tables[table][row["id"]] = dict(row)

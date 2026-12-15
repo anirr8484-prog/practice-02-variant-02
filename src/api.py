@@ -59,9 +59,10 @@ def bind_entity_routes(app, store):
         old = existing(store, "entity", id)
         if old:
             return old[0]
-        return store.put("entity", dict(
+        row, _ = store.insert("entity", dict(
             id=id, ip=ip, locale=locale, platform=platform, created=int(time()),
         ))
+        return row
 
     @app.get("/api/show-entity")
     def show_entity(locale: str | None = None):
@@ -91,7 +92,9 @@ def bind_instruction_routes(app, store, converter):
             description=description, created=int(time()), launched=0,
             stage="idle",
         )
-        store.put("instruction", row)
+        saved, created = store.insert("instruction", row)
+        if not created:
+            return saved
         execute(store, row, converter)
         return store.get("instruction", id)
 

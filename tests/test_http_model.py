@@ -111,3 +111,24 @@ TestHTTP = HttpModel.TestCase
 TestHTTP.settings = settings(
     max_examples=30, stateful_step_count=20, deadline=None,
 )
+
+
+class SQLiteHttpModel(HttpModel):
+    def app(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from src.database import SQLiteStore
+
+        self.directory = TemporaryDirectory()
+        self.store = SQLiteStore(Path(self.directory.name) / "test.sqlite")
+        return create_app(store=self.store, converter=dummy_converter)
+
+    def teardown(self):
+        super().teardown()
+        self.store.database.disconnect()
+        self.directory.cleanup()
+
+
+TestSQLiteHTTP = SQLiteHttpModel.TestCase
+TestSQLiteHTTP.settings = TestHTTP.settings
