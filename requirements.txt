@@ -1,1 +1,7 @@
 imageio-ffmpeg==0.8.2
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+httpx==0.29.0
+hypothesis==6.174.1
+coverage==7.18.0
+pytest==9.2.0
