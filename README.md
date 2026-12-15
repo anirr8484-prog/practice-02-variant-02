@@ -51,8 +51,9 @@ finally:
 ## HTTP API
 
 Передавайте `Accept: application/json` и `Accept-Language: en`.
-Для PUT нужен `Content-Type: application/json`. При нарушении порядка
-проверки первый неподходящий заголовок определяет ответ 415 или 406.
+Для PUT нужен `Content-Type: application/json`. Сервер проверяет
+`Content-Type`, `Accept` и `Accept-Language` в этом порядке. Первый
+неподходящий заголовок определяет ответ 415 или 406.
 Повторный PUT с тем же ID возвращает существующую запись.
 
 | Метод и маршрут | Входные данные |

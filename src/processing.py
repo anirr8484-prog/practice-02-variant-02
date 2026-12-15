@@ -21,7 +21,8 @@ def run_converter(argument):
         path.write_bytes(data)
         result = subprocess.run(
             [sys.executable, "-m", "src.convert", str(path)],
-            capture_output=True, timeout=TIMEOUT + SUBPROCESS_GRACE, check=False,
+            capture_output=True, timeout=TIMEOUT + SUBPROCESS_GRACE,
+            check=False,
         )
     if result.returncode:
         raise ValueError(result.stderr.decode(errors="replace").strip())
