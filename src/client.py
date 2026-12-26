@@ -33,7 +33,7 @@ class APIClient:
 
     def api_store_instruction(self, identifier, argument, **fields):
         return self.request("PUT", f"/api/store-instruction/{identifier}",
-                            params=fields, json=argument)
+                            params=dict(fields, argument=argument))
 
     def api_show_instruction(self, entity, **filters):
         return self.request("GET", f"/api/show-instruction/{entity}",
